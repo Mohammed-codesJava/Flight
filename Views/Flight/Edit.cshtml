@@ -1,0 +1,88 @@
+@model Flight
+@{
+    string title = ViewBag.Action + " Flight";
+    ViewData["Title"] = title;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <h2 class="mb-4">@ViewBag.Action Flight</h2>
+
+        <form asp-action="edit" method="post" class="card">
+            @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Values.Any(v => v.Errors.Count > 0))
+            {
+                <div class="alert alert-danger m-0" role="alert" style="border-radius: 0.375rem 0.375rem 0 0;">
+                    <strong>Please correct the following errors:</strong>
+                    <ul class="mb-0 mt-2">
+                        @foreach (var modelState in ViewData.ModelState.Values)
+                        {
+                            @foreach (var error in modelState.Errors)
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="FlightNumber" class="form-label">Flight Number</label>
+                    @if (Model.FlightId == 0)
+                    {
+                        <input asp-for="FlightNumber" class="form-control @(ViewData.ModelState[nameof(Flight.FlightNumber)]?.Errors.Count > 0 ? "is-invalid" : "")" placeholder="e.g., UA3321">
+                        <span asp-validation-for="FlightNumber" class="invalid-feedback"></span>
+                    }
+                    else
+                    {
+                        <input asp-for="FlightNumber" class="form-control" readonly>
+                        <small class="text-muted d-block mt-1">Flight number cannot be changed</small>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="From" class="form-label">Departure City</label>
+                    <select asp-for="From" class="form-select @(ViewData.ModelState[nameof(Flight.From)]?.Errors.Count > 0 ? "is-invalid" : "")">
+                        <option value="">-- Select a city --</option>
+                        @foreach (var city in ViewBag.Cities)
+                        {
+                            <option>@city</option>
+                        }
+                    </select>
+                    <span asp-validation-for="From" class="invalid-feedback"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="To" class="form-label">Destination City</label>
+                    <select asp-for="To" class="form-select @(ViewData.ModelState[nameof(Flight.To)]?.Errors.Count > 0 ? "is-invalid" : "")">
+                        <option value="">-- Select a city --</option>
+                        @foreach (var city in ViewBag.Cities)
+                        {
+                            <option>@city</option>
+                        }
+                    </select>
+                    <span asp-validation-for="To" class="invalid-feedback"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Date" class="form-label">Flight Date</label>
+                    <input asp-for="Date" class="form-control @(ViewData.ModelState[nameof(Flight.Date)]?.Errors.Count > 0 ? "is-invalid" : "")" type="date">
+                    <span asp-validation-for="Date" class="invalid-feedback"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label">Price ($)</label>
+                    <input asp-for="Price" class="form-control @(ViewData.ModelState[nameof(Flight.Price)]?.Errors.Count > 0 ? "is-invalid" : "")" placeholder="0.00" step="0.01" min="0">
+                    <span asp-validation-for="Price" class="invalid-feedback"></span>
+                </div>
+
+                <input type="hidden" asp-for="FlightId" />
+            </div>
+
+            <div class="card-footer bg-light border-top d-flex gap-2">
+                <button type="submit" class="btn btn-success">Save Flight</button>
+                <a asp-controller="home" asp-action="index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

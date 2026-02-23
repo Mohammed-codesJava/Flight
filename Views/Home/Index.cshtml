@@ -1,0 +1,49 @@
+@model List<Flight>
+@{
+    ViewData["Title"] = "Flight List";
+}
+
+<div class="mb-4">
+    <a asp-controller="flight" asp-action="add" class="link-primary text-decoration-none" style="font-size: 16px;">
+        <u>Add New Flight</u>
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover flights-table">
+        <thead>
+            <tr>
+                <th>Flight Number</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Price</th>
+                <th class="text-end" style="width:160px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="text-center flights-empty">
+                        No flights found. <a asp-controller="flight" asp-action="add" class="text-decoration-none">Add your first flight</a>
+                    </td>
+                </tr>
+            }
+            @foreach (var flight in Model) {
+                <tr>
+                    <td class="flight-number">@flight.FlightNumber</td>
+                    <td>@flight.From</td>
+                    <td>@flight.To</td>
+                    <td>@flight.Date?.ToString("MMM dd, yyyy")</td>
+                    <td class="flight-price">$@flight.Price?.ToString("F2")</td>
+                    <td class="flight-actions">
+                        <a asp-controller="flight" asp-action="edit" asp-route-id="@flight.FlightId" class="link-primary text-decoration-none">Edit</a>
+                        <span class="divider">|</span>
+                        <a asp-controller="flight" asp-action="delete" asp-route-id="@flight.FlightId" class="link-danger text-decoration-none">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
